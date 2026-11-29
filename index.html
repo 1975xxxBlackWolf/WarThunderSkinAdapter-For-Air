@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="War Thunder kullanıcı kaplamalarını başka bir uçağa uyarlayın.">
+    <title>Skin Adapter</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="panel">
+      <h1>Skin Adapter</h1>
+      <p>Her ülkenin süzülmüş <code>air_units_csv</code> listesini seç. Uçak ID'leri değiştirilmeden kullanılır.</p>
+      <label for="localization">Ülke dosyaları (çoklu seçim)</label>
+      <input id="localization" type="file" accept=".csv,text/csv" multiple>
+      <p id="status" role="status">Dosyalar yüklenmez; bu tarayıcıda yerel olarak okunur.</p>
+      <section aria-label="Aircraft selection">
+        <label for="aircraft">Uçak</label>
+        <select id="aircraft" disabled>
+          <option value="">Önce air_units_csv dosyalarını seç</option>
+        </select>
+      </section>
+      <p class="note">Uçak adı tek başına doku uyumluluğu anlamına gelmez. Uyarlama için ayrıca doğrulanmış hedef profili gerekir.</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
