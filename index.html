@@ -3,25 +3,72 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="War Thunder kullanıcı kaplamalarını başka bir uçağa uyarlayın.">
-    <title>Skin Adapter</title>
+    <meta name="description" content="War Thunder kullanıcı kaplamalarını yerel olarak hedef uçak BLK şablonuna uyarlayın.">
+    <title>War Thunder Skin Adapter</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main class="panel">
-      <h1>Skin Adapter</h1>
-      <p>Her ülkenin süzülmüş <code>air_units_csv</code> listesini seç. Uçak ID'leri değiştirilmeden kullanılır.</p>
-      <label for="localization">Ülke dosyaları (çoklu seçim)</label>
-      <input id="localization" type="file" accept=".csv,text/csv" multiple>
-      <p id="status" role="status">Dosyalar yüklenmez; bu tarayıcıda yerel olarak okunur.</p>
-      <section aria-label="Aircraft selection">
-        <label for="aircraft">Uçak</label>
+      <header>
+        <p class="eyebrow">War Thunder · Yerel skin aracı</p>
+        <h1>Skin Adapter</h1>
+        <p>Kaynak skin'i seç, uçak listesini içe aktar ve hedef uçağın BLK şablonundaki doku yuvalarını eşleştir.</p>
+      </header>
+
+      <section>
+        <h2>1. Uçak listesini yükle</h2>
+        <label for="localization">air_units_csv dosyaları (birden fazla seçebilirsin)</label>
+        <input id="localization" type="file" accept=".csv,text/csv" multiple>
+        <p class="help">Uçak ID'leri dosyada yazdığı gibi korunur; otomatik kısaltma veya sonek silme yapılmaz.</p>
+      </section>
+
+      <section>
+        <h2>2. Hedef uçağı seç</h2>
+        <label for="aircraft">Hedef uçak</label>
         <select id="aircraft" disabled>
           <option value="">Önce air_units_csv dosyalarını seç</option>
         </select>
+        <label for="template">Bu hedefe ait BLK şablonu (.blk)</label>
+        <input id="template" type="file" accept=".blk">
+        <p id="template-status" class="help">Şablon dosya adı, hedef unit_id ile aynı olmalı (ör. unit_id.blk).</p>
       </section>
-      <p class="note">Uçak adı tek başına doku uyumluluğu anlamına gelmez. Uyarlama için ayrıca doğrulanmış hedef profili gerekir.</p>
+
+      <section>
+        <h2>3. Kaynak skin'i seç</h2>
+        <label for="skin">Skin klasörü</label>
+        <input id="skin" type="file" webkitdirectory directory multiple>
+        <p class="help">Dosyalar yalnızca bu tarayıcıda okunur. Kaynak klasörün değiştirilmez.</p>
+        <label for="skin-files">Alternatif: skin dosyalarını tek tek seç</label>
+        <input id="skin-files" type="file" multiple>
+        <p id="skin-status" class="help">Klasörde .blk dosyası ve doku dosyaları bulunmalı.</p>
+      </section>
+
+      <section>
+        <h2>4. Doku yuvalarını eşleştir</h2>
+        <p class="help">Otomatik eşleşme yalnızca dosya adı birebir aynıysa yapılır. Diğer yuvaları elle seç.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Hedef yuva</th><th>Şablon dosyası</th><th>Kaynak dosya</th></tr>
+            </thead>
+            <tbody id="mapping-rows">
+              <tr><td colspan="3" class="empty">Önce hedef BLK şablonu ve kaynak skin seç.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="generate" type="button" disabled>Uyarlanmış skin ZIP'i oluştur</button>
+        <p id="status" role="status" aria-live="polite">Henüz dosya seçilmedi. İşlem çevrimdışı, bu tarayıcıda yapılır.</p>
+      </section>
+
+      <aside class="notice">
+        <strong>Uyumluluk notu:</strong>
+        Uçak ID'si ve BLK doku yuvaları eşleştirilir; farklı model geometrileri veya UV haritaları otomatik dönüştürülmez.
+        Bilinmeyen eşleşmelerde tahmin yapılmaz. Sonucu oyunda test et.
+      </aside>
     </main>
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

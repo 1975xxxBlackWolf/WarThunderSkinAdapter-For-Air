@@ -8,33 +8,134 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  padding: 2rem 0;
 }
 
 .panel {
   box-sizing: border-box;
-  width: min(42rem, calc(100% - 2rem));
-  padding: 2rem;
+  width: min(64rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid #354354;
   border-radius: 0.8rem;
   background: #19222d;
 }
 
+.eyebrow {
+  color: #8bc7ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #354354;
+}
+
 label {
   display: block;
-  margin: 1.25rem 0 0.5rem;
+  margin: 1rem 0 0.5rem;
   font-weight: 650;
 }
 
 input,
-select {
+select,
+button {
   box-sizing: border-box;
-  width: 100%;
+  max-width: 100%;
   padding: 0.7rem;
+  border: 1px solid #52657b;
+  border-radius: 0.35rem;
+  background: #101820;
+  color: inherit;
+  font: inherit;
 }
 
-.note {
+input[type="file"],
+#aircraft {
+  width: 100%;
+}
+
+button {
+  background: #1869a8;
+  border-color: #318bd0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.help,
+#status {
   color: #b7c5d5;
   font-size: 0.92rem;
+}
+
+#status[data-kind="success"] {
+  color: #8be0a4;
+}
+
+#status[data-kind="error"] {
+  color: #ff9a9a;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid #354354;
+  vertical-align: top;
+}
+
+td select {
+  width: 100%;
+  min-width: 15rem;
+}
+
+.empty {
+  color: #b7c5d5;
+  text-align: center;
+}
+
+.notice {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 3px solid #e4ad55;
+  background: #222b35;
+  line-height: 1.5;
+}
+
+@media (max-width: 38rem) {
+  th:first-child,
+  td:first-child {
+    min-width: 10rem;
+  }
+
+  td select {
+    min-width: 12rem;
+  }
 }
